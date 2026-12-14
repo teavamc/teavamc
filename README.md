@@ -1,17 +1,6 @@
-# ***TEAVAMC***
-
 **My take:** AI makes it easier to produce something that looks finished. It doesn’t make it easier to know what’s good.
 
 INTJ with black-cat energy. Into hard sci-fi, cosmic rabbit holes, and absurd comedy. I’m building an AI filmmaking harness and learning to direct the weird films in my head.
-
-<details>
-<summary>More about me</summary>
-
-**A few favorites:** *The Three-Body Problem*, *Interstellar*, *Moon*, *Source Code*, *Love, Death & Robots*, *Rick and Morty*, and *Family Guy*.
-
-**Long-term watchlist:** OpenAI · DeepSeek · NVIDIA · Google · SpaceX · Tesla · Xiaomi EV · Apple
-
-</details>
 
 **Currently**
 - <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — Technical Expert. I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
