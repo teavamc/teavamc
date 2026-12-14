@@ -4,6 +4,12 @@
 
 Lately, I’ve been building my own AI filmmaking harness and exploring directing as a second career. I want to turn the strange ideas in my head into films of my own.
 
+INTJ with black-cat energy. I like hard sci-fi, figuring out what makes the universe tick, and comedy that makes no damn sense.
+
+**A few favorites:** *The Three-Body Problem*, *Interstellar*, *Moon*, *Source Code*, *Love, Death & Robots*, *Rick and Morty*, and *Family Guy*.
+
+**Long-term watchlist:** OpenAI · DeepSeek · NVIDIA · Google · SpaceX · Tesla · Xiaomi EV · Apple
+
 **Currently**
 - <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — Technical Expert. I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
 
