@@ -9,3 +9,5 @@ INTJ with black-cat energy. Into hard sci-fi, cosmic rabbit holes, and absurd co
 - <img src="./assets/logos/youzan-inline.png" alt="" width="16" height="20" align="absmiddle"> **YOUZAN · ZanAi Lab** — Senior Software Engineer. Built context and prompt infrastructure for early e-commerce agents in production. Also built high-throughput distributed systems for e-commerce (the less flashy part of the job).
 - <img src="./assets/logos/byai-inline.png" alt="" width="16" height="20" align="absmiddle"> **BYAI** — Brought chatbot NLP and named entity recognition (NER) into production.
 - <img src="./assets/logos/seenew-inline.png" alt="" width="16" height="20" align="absmiddle"> **SeeNew (Alibaba Health)** — Built hospital software and worked on clinical decision support (CDSS) in China.
+
+**Education:** Master’s degree
