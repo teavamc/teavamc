@@ -5,9 +5,9 @@
 Lately, I’ve been building my own AI filmmaking harness and exploring directing as a second career. I want to turn the strange ideas in my head into films of my own.
 
 **Currently**
-- **Alipay (Ant Group)** — Technical Expert. I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
+- <img src="./assets/logos/alipay.png" alt="" width="16" height="16"> **Alipay (Ant Group)** — Technical Expert. I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
 
 **Previously**
-- **YOUZAN · ZanAi Lab** — Senior Software Engineer. Built context and prompt infrastructure for early e-commerce agents in production. Also built high-throughput distributed systems for e-commerce (the less flashy part of the job).
-- **BYAI** — Brought chatbot NLP and named entity recognition (NER) into production.
-- **SeeNew (Alibaba Health)** — Built hospital software and worked on clinical decision support (CDSS) in China.
+- <img src="./assets/logos/youzan.png" alt="" width="16" height="16"> **YOUZAN · ZanAi Lab** — Senior Software Engineer. Built context and prompt infrastructure for early e-commerce agents in production. Also built high-throughput distributed systems for e-commerce (the less flashy part of the job).
+- <img src="./assets/logos/byai.png" alt="" width="16" height="16"> **BYAI** — Brought chatbot NLP and named entity recognition (NER) into production.
+- <img src="./assets/logos/seenew.png" alt="" width="16" height="16"> **SeeNew (Alibaba Health)** — Built hospital software and worked on clinical decision support (CDSS) in China.
