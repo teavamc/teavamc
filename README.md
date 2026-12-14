@@ -1,4 +1,4 @@
-**My take:** AI makes it easier to produce something that looks finished. It doesn’t make it easier to know what’s good.
+AI makes it easier to produce something that looks finished. It doesn’t make it easier to know what’s good.
 
 INTJ with black-cat energy. Into hard sci-fi, cosmic rabbit holes, and absurd comedy. I’m building an AI filmmaking harness and learning to direct the weird films in my head.
 
