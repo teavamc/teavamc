@@ -12,4 +12,4 @@ INTJ with black-cat energy. Into hard sci-fi, cosmic rabbit holes, and absurd co
 
 **Education**
 - **HUNAU:** Bachelor’s and master’s degrees (not a big name, but plenty of room to tinker).
-- **The High School Attached to Hunan Normal University** (a bit of a big deal back home).
+- **The High School Attached to Hunan Normal University** (I peaked in high school, at least on paper).
