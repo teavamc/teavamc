@@ -1,5 +1,7 @@
 # ***TEAVAMC***
 
+**Currently**
+
 **Technical Expert · Alipay (Ant Group)**
 
 I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
