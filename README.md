@@ -1,6 +1,8 @@
 # ***TEAVAMC***
 
-> AI makes it easier to produce something that looks finished. It doesn’t make it easier to tell whether it’s any good.
+**My take:** AI makes it easier to produce something that looks finished. It doesn’t make it easier to tell whether it’s any good.
+
+Lately, I’ve been building my own AI filmmaking harness and exploring directing as a second career. I want to turn the strange ideas in my head into films of my own.
 
 **Currently**
 - **Alipay (Ant Group)** — Technical Expert. I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
