@@ -11,5 +11,5 @@ INTJ with black-cat energy. Into hard sci-fi, cosmic rabbit holes, and absurd co
 - <img src="./assets/logos/seenew-inline.png" alt="" width="16" height="20" align="absmiddle"> **SeeNew (Alibaba Health)** — Built hospital software and worked on clinical decision support (CDSS) in China.
 
 **Education**
-- **HUNAU:** Bachelor’s and master’s degrees (not a big name, but plenty of room to tinker).
-- **The High School Attached to Hunan Normal University** (I peaked in high school, at least on paper).
+- <img src="./assets/logos/hunau-inline.png" alt="" width="16" height="20" align="absmiddle"> **HUNAU:** Bachelor’s and master’s degrees (not a big name, but plenty of room to tinker).
+- <img src="./assets/logos/hnsdfz-inline.png" alt="" width="16" height="20" align="absmiddle"> **The High School Attached to Hunan Normal University** (I peaked in high school, at least on paper).
