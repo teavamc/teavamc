@@ -11,7 +11,7 @@ Coordinating multiple harnesses (Codex/ClaudeCode/DSH/Pi/Cfuse) in cloud sandbox
 Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early MCP-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.
 
 <img src="./assets/logos/byai-inline.png" alt="" width="16" height="20" align="absmiddle"> **BYAI** — **Senior Software Engineer**  
-Brought chatbot NLP and named entity recognition (NER) into production.
+Owned the dialogue rules engine for outbound voice agents, combining lightweight NLP models and entity matching to decide what the agent said next.
 
 <img src="./assets/logos/seenew-inline.png" alt="" width="16" height="20" align="absmiddle"> **SeeNew (Alibaba Health)** — **Software Engineer**  
 Built hospital software and worked on clinical decision support (CDSS) in China.
