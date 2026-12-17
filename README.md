@@ -19,8 +19,8 @@ Built hospital software and worked on clinical decision support (CDSS) in China.
 **Education**
 
 <img src="./assets/logos/hunau-inline.png" alt="" width="16" height="20" align="absmiddle"> **HUNAU (4+2)** — **Bachelor’s & Master’s**  
-B.Eng. in Mechanical Automation; master’s with a focus on Information Engineering (not a big name, but plenty of room to tinker 😂)  
-[#166 in China (ShanghaiRanking 2026)](https://www.shanghairanking.cn/institution/hunan-agricultural-university) · [701–800 worldwide (ARWU 2026)](https://www.shanghairanking.com/universities/hunan-agricultural-university)
+B.Eng. in Mechanical Automation; master’s focus in Information Engineering.  
+[#166 in China](https://www.shanghairanking.cn/institution/hunan-agricultural-university) · [#701–800 worldwide](https://www.shanghairanking.com/universities/hunan-agricultural-university)
 
 <img src="./assets/logos/hnsdfz-inline.png" alt="" width="16" height="20" align="absmiddle"> **The High School Attached to Hunan Normal University** — **High School**  
-[#3 in China, 2026 five-subject Olympiad gold medal tally](https://mp.weixin.qq.com/s/9Hc-aZ5EFSteCFX1XVMkRw)
+2026 Olympiad gold medals (five subjects): [#3 in China](https://mp.weixin.qq.com/s/9Hc-aZ5EFSteCFX1XVMkRw)
