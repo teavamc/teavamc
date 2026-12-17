@@ -8,7 +8,7 @@ Coordinating multiple coding harnesses in cloud sandboxes with Spring AI agents 
 **Previously**
 
 <img src="./assets/logos/youzan-inline.png" alt="" width="16" height="20" align="absmiddle"> **YOUZAN · ZanAi Lab** — **Senior Software Engineer**  
-Built context and prompt infrastructure for early e-commerce agents in production. Also built high-throughput distributed systems for e-commerce (the less flashy part of the job).
+Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early MCP-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.
 
 <img src="./assets/logos/byai-inline.png" alt="" width="16" height="20" align="absmiddle"> **BYAI** — **Senior Software Engineer**  
 Brought chatbot NLP and named entity recognition (NER) into production.
