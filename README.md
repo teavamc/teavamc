@@ -14,7 +14,7 @@ Built internal AI infrastructure for e-commerce agents as the focus shifted from
 Owned the dialogue rules engine for outbound voice agents, combining lightweight NLP models and entity matching to decide what the agent said next.
 
 <img src="./assets/logos/seenew-inline.png" alt="" width="16" height="20" align="absmiddle"> **SeeNew (Alibaba Health)** — **Software Engineer**  
-Built hospital software and worked on clinical decision support (CDSS) in China.
+Developed cloud-based hospital information systems for three Grade A tertiary hospitals in China, built modular clinical workstations, and integrated clinical decision support into pathology documentation workflows.
 
 **Education**
 
