@@ -3,7 +3,7 @@ AI makes it easier to produce something that looks finished. It doesn’t make i
 **Currently**
 
 <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — **Technical Expert**  
-I build agent infrastructure for user growth, focusing on an in-house harness built on Spring AI and execution-loop design for domain-specific production workflows.
+Coordinating multiple coding harnesses in cloud sandboxes with Spring AI agents for 24/7 user-growth workflows. Focus: sandboxing, multi-agent coordination, and MCP performance.
 
 **Previously**
 
