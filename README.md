@@ -3,7 +3,8 @@ AI makes it easier to produce something that looks finished. It doesn’t make i
 **Currently**
 
 <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — **Technical Expert**  
-Coordinating multiple harnesses (Codex/ClaudeCode/DSH/Pi/Cfuse) in cloud sandboxes with Spring AI agents for 24/7 user-growth workflows. Focus: cloud sandboxes, multi-agent coordination, harness performance, and agent loops.
+Coordinating multiple harnesses (Codex/ClaudeCode/DSH/Pi/Cfuse) in cloud sandboxes with Spring AI agents for 24/7 user-growth workflows.  
+**Focus:** cloud sandboxes, multi-agent coordination, harness performance, and agent loops.
 
 **Previously**
 
