@@ -8,7 +8,8 @@ Coordinating multiple harnesses (Codex/ClaudeCode/DSH/Pi/Cfuse) in cloud sandbox
 **Previously**
 
 <img src="./assets/logos/youzan-inline.png" alt="" width="16" height="20" align="absmiddle"> **YOUZAN** — **Senior Software Engineer**  
-Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early MCP-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.
+Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early MCP-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.  
+**Focus:** Context Engineering · Visual Workflow Builders · E-commerce Prompt Design
 
 <img src="./assets/logos/byai-inline.png" alt="" width="16" height="20" align="absmiddle"> **BYAI** — **Senior Software Engineer**  
 Owned the dialogue rules engine for outbound voice agents, combining lightweight NLP models and entity matching to decide what the agent said next.
