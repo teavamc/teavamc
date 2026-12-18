@@ -1,5 +1,7 @@
 [![AI makes work look finished. Knowing what’s good is still the hard part. Open source: submitted and merged PRs, projects, and focus areas.](./assets/upstream-contributions.svg)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
+[Open upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&type=pullrequests)
+
 **Currently**
 
 <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — **Technical Expert**  
