@@ -1,6 +1,4 @@
-[![AI makes work look finished. Knowing what’s good is still the hard part. Open source: submitted and accepted contributions, projects, and focus areas.](./assets/upstream-contributions.svg)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
-
-[Open upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&type=pullrequests)
+[![Open source: submitted and accepted contributions, projects, and focus areas.](./assets/upstream-contributions.svg)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
 **Currently**
 
