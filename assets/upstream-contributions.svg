@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="259" viewBox="0 0 900 259" role="img" aria-labelledby="title desc">
 <title id="title">Open source contributions</title>
-<desc id="desc">AI makes work look finished. Knowing what’s good is still the hard part. 93 submitted, 22 merged, 10 public upstream repositories. Top submitted: Multica 32, OpenSandbox 16, Apache Dubbo 12. Top merged: Multica 16, OpenSandbox 4, DeerFlow 2. Focus areas include agent harnesses, cloud sandboxes, agent loops, scheduling, MCP, PostgreSQL, observability, SDK integrations, and UI state.</desc>
+<desc id="desc">AI makes work look finished. Knowing what’s good is still the hard part. 93 submitted, 28 accepted contributions (23 merged PRs and 5 fixes integrated via AgentTeams #1935), 10 public upstream repositories. Top submitted: Multica 32, OpenSandbox 16, Apache Dubbo 12. Accepted: Multica 17, AgentTeams 5, OpenSandbox 4, DeerFlow 2. Focus areas include agent harnesses, cloud sandboxes, agent loops, scheduling, MCP, PostgreSQL, observability, SDK integrations, and UI state.</desc>
 <defs>
  <linearGradient id="base" x1="0" y1="0" x2=".83" y2="1"><stop stop-color="#101a2c" /><stop offset=".17" stop-color="#0c1320" /><stop offset=".55" stop-color="#090d17" /><stop offset="1" stop-color="#0f0e1e" /></linearGradient>
  <radialGradient id="cold"><stop stop-color="#6886d6" stop-opacity=".18" /><stop offset="1" stop-color="#6886d6" stop-opacity="0" /></radialGradient>
@@ -22,15 +22,15 @@
  <path d="M150 18V197 M300 18V197 M600 18V197" stroke="url(#divider)" />
  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
  <g fill="#a8b6cc" font-size="11" font-weight="650" letter-spacing="1.6">
-   <text x="20" y="31">SUBMITTED PRs</text><text x="170" y="31">MERGED PRs</text>
+   <text x="20" y="31">SUBMITTED PRs</text><text x="170" y="31">ACCEPTED</text>
    <text x="320" y="31">PROJECTS</text><text x="620" y="31">FOCUS AREAS</text>
  </g>
  <g fill="url(#num)" font-size="59" font-weight="700" letter-spacing="1.5">
-   <text x="17" y="98">93</text><text x="167" y="98">22</text>
+   <text x="17" y="98">93</text><text x="167" y="98">28</text>
  </g>
 <path d="M20 111H130M170 111H280" stroke="#7387b5" stroke-opacity=".36" />
 <g fill="#c2cee2" font-size="11" font-weight="530">
-<text x="20" y="127">Multica</text><text x="129" y="127" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">32</text><text x="20" y="143">OpenSandbox</text><text x="129" y="143" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">16</text><text x="20" y="159">Apache Dubbo</text><text x="129" y="159" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">12</text><text x="170" y="127">Multica</text><text x="279" y="127" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">16</text><text x="170" y="143">OpenSandbox</text><text x="279" y="143" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">4</text><text x="170" y="159">DeerFlow</text><text x="279" y="159" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">2</text></g>
+<text x="20" y="127">Multica</text><text x="129" y="127" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">32</text><text x="20" y="143">OpenSandbox</text><text x="129" y="143" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">16</text><text x="20" y="159">Apache Dubbo</text><text x="129" y="159" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">12</text><text x="170" y="127">Multica</text><text x="279" y="127" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">17</text><text x="170" y="143">AgentTeams</text><text x="279" y="143" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">5</text><text x="170" y="159">OpenSandbox</text><text x="279" y="159" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">4</text><text x="170" y="175">DeerFlow</text><text x="279" y="175" text-anchor="end" fill="#a9c5ff" font-family="ui-monospace,monospace">2</text></g>
 <text x="578" y="31" text-anchor="end" fill="#a9c5ff" font-size="11" font-weight="700">10</text>
 <g font-weight="640">
 <text x="618" y="74" fill="#edf2ff" font-size="31" letter-spacing="-.95">Agent Harness</text>
