@@ -1,8 +1,4 @@
-[![AI makes work look finished. Knowing what’s good is still the hard part. Open source: 93 upstream PRs submitted, 28 contributions accepted across four projects.](./assets/upstream-contributions.svg)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
-
-**[28 accepted contributions](https://teavamc.github.io/)** · [23 merged PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Amerged+is%3Apublic+-user%3Ateavamc&type=pullrequests) · [5 fixes integrated via AgentTeams #1935](https://github.com/agentscope-ai/AgentTeams/pull/1935)
-
-The AgentTeams maintainers combined five of my fixes into [one co-authored commit](https://github.com/agentscope-ai/AgentTeams/commit/8dbfe3b1), covering cancellation, task handoffs, concurrent updates, cache cleanup, and history timeouts.
+[![AI makes work look finished. Knowing what’s good is still the hard part. Open source: submitted and accepted contributions, projects, and focus areas.](./assets/upstream-contributions.svg)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
 [Open upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Aopen+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
