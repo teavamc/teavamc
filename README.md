@@ -3,14 +3,12 @@
 **Currently**
 
 <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** — **Technical Expert**  
-Coordinating multiple harnesses ([Codex](https://github.com/openai/codex) / [Claude Code](https://github.com/anthropics/claude-code) / [DSH](https://github.com/deepseek-ai/deepseek-harness) / [Pi](https://github.com/earendil-works/pi) / [CFuse](https://github.com/codefuse-ai/CodeFuse-Agent)) in cloud sandboxes with [Spring AI](https://github.com/spring-projects/spring-ai) agents for 24/7 user-growth workflows.  
-**Focus:** cloud sandboxes, multi-agent coordination, harness performance, and agent loops.
+Coordinating multiple harnesses ([Codex](https://github.com/openai/codex) / [Claude Code](https://github.com/anthropics/claude-code) / [DSH](https://github.com/deepseek-ai/deepseek-harness) / [Pi](https://github.com/earendil-works/pi) / [CFuse](https://github.com/codefuse-ai/CodeFuse-Agent)) in cloud sandboxes with [Spring AI](https://github.com/spring-projects/spring-ai) agents for 24/7 user-growth workflows.  **Focus:** cloud sandboxes, multi-agent coordination, harness performance, and agent loops.
 
 **Previously**
 
 <img src="./assets/logos/youzan-inline.png" alt="" width="16" height="20" align="absmiddle"> **YOUZAN** — **Senior Software Engineer**  
-Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early [MCP](https://github.com/modelcontextprotocol/modelcontextprotocol)-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.  
-**Focus:** Context Engineering · Visual Workflow Builders · E-commerce Prompt Design
+Built internal AI infrastructure for e-commerce agents as the focus shifted from prompts to context. An early [MCP](https://github.com/modelcontextprotocol/modelcontextprotocol)-like RPC layer let models call existing commerce services, but model capabilities still limited what those workflows could do.  **Focus:** Context Engineering · Visual Workflow Builders · E-commerce Prompt Design
 
 <img src="./assets/logos/byai-inline.png" alt="" width="16" height="20" align="absmiddle"> **BYAI** — **Senior Software Engineer**  
 Owned the dialogue rules engine for outbound voice agents, combining lightweight NLP models and entity matching to decide what the agent said next.
