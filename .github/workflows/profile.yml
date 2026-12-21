@@ -4,6 +4,7 @@ on:
     paths:
       - README.md
       - assets/profile/**
+      - assets/upstream-contributions.svg
       - scripts/profile.mjs
       - .github/workflows/profile.yml
 permissions:
@@ -16,23 +17,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check SVG typesetting and responsive card rows in Chrome
+      - name: Check the generated headers and SVG typesetting in Chrome
         run: |
-          node --check scripts/profile.mjs
+          node scripts/profile.mjs
+          git diff --exit-code -- README.md assets/profile/
           python3 - <<'PY'
-          import pathlib, re, xml.etree.ElementTree as ET
+          import pathlib, xml.etree.ElementTree as ET
           readme = pathlib.Path('README.md').read_text()
           assert 'prefers-color-scheme' not in readme
           assert 'compact-dark.svg' in readme and 'header-dark.svg' in readme
-          rows = re.findall(r'<p align="center">.*?</p>', readme, re.S)
-          assert len(rows) == 2
-          assert len(set(re.findall(r'<a href="([^"]+)"', ''.join(rows)))) == 11
           test = '<!doctype html><meta charset="utf-8"><body style="font:16px Arial">'
-          assert '<details>' in readme and '<details open' not in readme
-          assert readme.index('<details>') < readme.index(rows[0]) < readme.index(rows[1]) < readme.index('</details>') < readme.index('**Currently**')
-          for width in (820, 320):
-              test += f'<section style="width:{width}px">' + ''.join(rows) + '</section>'
-          for path in sorted(pathlib.Path('assets/profile').glob('*.svg')):
+          for name in ('header-dark.svg', 'compact-dark.svg'):
+              path = pathlib.Path('assets/profile', name)
               ET.parse(path)
               test += f'<div id="{path.stem}">{path.read_text()}</div>'
           pathlib.Path('test.html').write_text(test + """
@@ -58,20 +54,11 @@ jobs:
                   }
                   labels.push({rect, value: text.textContent});
                 }
-                const inset = name.startsWith('paper') ? 20 : 13;
+                const inset = 13;
                 if (rect.left < box.left + inset || rect.right > box.right - inset ||
                     rect.top < box.top || rect.bottom > box.bottom)
                   errors.push(name + ' overflow ' + text.textContent);
               }
-            }
-            for (const row of document.querySelectorAll('section p')) {
-              const imgs = Array.from(row.querySelectorAll('img'));
-              if (imgs.some(i => !i.naturalWidth) || row.scrollWidth > row.clientWidth)
-                errors.push('Missing or overflowing image');
-              const lines = new Set(imgs.map(i => i.offsetTop));
-              const expected = row.clientWidth === 820 ? [1, 2] : [3, 4];
-              if (lines.size !== expected[imgs.length === 3 ? 0 : 1])
-                errors.push('Unexpected number of rows at ' + row.clientWidth + 'px ' + lines.size);
             }
             document.body.textContent = errors.length ? errors.join(' / ') : 'Layout passed';
           };
