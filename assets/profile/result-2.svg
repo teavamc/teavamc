@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="186" viewBox="0 0 186 186" role="img">
+<title>Multica #13000 · One MCP comment · Buffer accesses 11,368 → 6</title>
+<style>
+text { font-family: Arial, "Liberation Sans", sans-serif }
+.copy { font-family: "Times New Roman", "Liberation Serif", serif }
+.display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
+.label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
+</style>
+
+<defs>
+  <linearGradient id="paper" x2=".04" y2="1">
+    <stop stop-color="#f7ebc3"/><stop offset=".17" stop-color="#c89530" stop-opacity=".2"/>
+    <stop offset=".25" stop-color="#fff9cc" stop-opacity=".23"/><stop offset="1" stop-color="#faf1cc" stop-opacity=".44"/>
+  </linearGradient>
+  <linearGradient id="curl" x1=".84" y1=".81" x2="1" y2="1">
+    <stop stop-color="#aa7f38" stop-opacity="0"/><stop offset=".46" stop-color="#896432" stop-opacity=".1"/>
+    <stop offset=".77" stop-color="#fff9e4"/><stop offset="1" stop-color="#bba069"/>
+  </linearGradient>
+  <path id="slip" d="M0 0H166V154Q163 165 130 166H0Z"/>
+  <filter id="blur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g transform="rotate(0.7 93 93) translate(10 8)">
+  <path d="M4 10H163L164 163L7 169Z" opacity=".22" filter="url(#blur)"/>
+  <use href="#slip" fill="#f7ebc3"/><use href="#slip" fill="url(#paper)"/><use href="#slip" fill="url(#curl)"/>
+  <g font-size="12" fill="#694919">
+    <text x="12" y="21" font-weight="bold">Multica</text>
+    <text class="label" x="154" y="21" text-anchor="end">#13000</text>
+  </g>
+  <g transform="translate(12 0)" font-weight="bold" font-size="18" letter-spacing="-.55" fill="#272318">
+    <text class="" x="0" y="58">One MCP</text>
+    <text class="" x="0" y="78">comment</text>
+  </g>
+  <text x="12" y="115" font-size="13" fill="#584623">Buffer accesses</text>
+  <text class="label" x="12" y="137" font-size="14.5" letter-spacing="-.45" fill="#322810">11,368 → 6</text>
+  <path d="M12 144 Q73 139 93 143" fill="none" stroke="#96601c" stroke-width="1.25"/>
+</g>
+</svg>

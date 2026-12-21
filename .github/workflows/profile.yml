@@ -1,0 +1,63 @@
+name: Profile layout
+on:
+  pull_request:
+    paths:
+      - README.md
+      - assets/profile/**
+      - scripts/profile.mjs
+      - .github/workflows/profile.yml
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check SVG typesetting and responsive card rows in Chrome
+        run: |
+          node --check scripts/profile.mjs
+          python3 - <<'PY'
+          import pathlib, re, xml.etree.ElementTree as ET
+          readme = pathlib.Path('README.md').read_text()
+          rows = re.findall(r'<p align="center">.*?</p>', readme, re.S)
+          assert len(rows) == 2
+          assert len(set(re.findall(r'<a href="([^"]+)"', ''.join(rows)))) == 11
+          test = '<!doctype html><meta charset="utf-8"><body style="font:16px Arial">'
+          for width in (820, 320):
+              test += f'<section style="width:{width}px">' + ''.join(rows) + '</section>'
+          for path in sorted(pathlib.Path('assets/profile').glob('*.svg')):
+              ET.parse(path)
+              test += f'<div id="{path.stem}">{path.read_text()}</div>'
+          pathlib.Path('test.html').write_text(test + """
+          <script>
+          window.onload = () => {
+            const errors = [];
+            for (const svg of document.querySelectorAll('div > svg')) {
+              const name = svg.parentNode.id;
+              const box = svg.getBoundingClientRect();
+              for (const text of svg.querySelectorAll('text')) {
+                const rect = text.getBoundingClientRect();
+                const inset = name.startsWith('paper') ? 20 : 13;
+                if (rect.left < box.left + inset || rect.right > box.right - inset ||
+                    rect.top < box.top || rect.bottom > box.bottom)
+                  errors.push(name + ' overflow ' + text.textContent);
+              }
+            }
+            for (const row of document.querySelectorAll('section p')) {
+              const imgs = Array.from(row.querySelectorAll('img'));
+              if (imgs.some(i => !i.naturalWidth) || row.scrollWidth > row.clientWidth)
+                errors.push('Missing or overflowing image');
+              const lines = new Set(imgs.map(i => i.offsetTop));
+              if (row.clientWidth === 820 && lines.size !== (imgs.length === 3 ? 1 : 2))
+                errors.push('Unexpected number of desktop rows ' + lines.size);
+            }
+            document.body.textContent = errors.length ? errors.join(' / ') : 'Layout passed';
+          };
+          </script>""")
+          PY
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/test.html" > result.html
+          tail -c 600 result.html
+          grep -q '>Layout passed</body>' result.html

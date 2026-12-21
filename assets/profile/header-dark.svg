@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="208" viewBox="0 0 820 208" role="img">
+<title>Read the source. Share the findings. 118 PRs across 11 repositories. 49 accepted contributions including 34 merged PRs and 15 co-authored fixes.</title>
+<style>
+text { font-family: Arial, "Liberation Sans", sans-serif }
+.copy { font-family: "Times New Roman", "Liberation Serif", serif }
+.display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
+.label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
+</style>
+
+<rect width="820" height="208" fill="#151513"/>
+<g transform="translate(30 38)" fill="#f6f1e6">
+  <text font-weight="900" font-size="17" letter-spacing="-.9" transform="skewX(-14)" stroke="currentColor" stroke-width=".35" color="#f6f1e6">TEAVAMC</text>
+  <g class="display" font-size="52">
+    <text class="display" y="61">Read the source.</text>
+    <text class="display" font-style="italic" y="112" fill="#beb8ab">Share the findings.</text>
+  </g>
+</g>
+<g transform="translate(448 39)" fill="#f6f1e6">
+  <text class="label" fill="#eac27d" font-size="13" letter-spacing="1">49 ACCEPTED CONTRIBUTIONS</text>
+  <path d="M0 15H342M0 95H342" stroke="#eac27d" opacity=".45"/>
+  <g transform="translate(0 46)">
+    <text font-size="16" font-weight="bold">Multica</text>
+    <text x="159" text-anchor="end" class="label" font-size="16" fill="#eac27d">20</text>
+  </g>
+  <g transform="translate(181 46)">
+    <text font-size="16" font-weight="bold">AgentTeams</text>
+    <text x="159" text-anchor="end" class="label" font-size="16" fill="#eac27d">18</text>
+  </g>
+  <g transform="translate(0 76)">
+    <text font-size="16" font-weight="bold">DeerFlow</text>
+    <text x="159" text-anchor="end" class="label" font-size="16" fill="#eac27d">7</text>
+  </g>
+  <g transform="translate(181 76)">
+    <text font-size="16" font-weight="bold">OpenSandbox</text>
+    <text x="159" text-anchor="end" class="label" font-size="16" fill="#eac27d">4</text>
+  </g>
+  <text font-size="14" fill="#beb8ab" y="119">34 merged PRs · 15 co-authored fixes</text>
+  <text font-size="14" fill="#beb8ab" y="140">118 PRs submitted across 11 repositories</text>
+</g>
+</svg>
