@@ -1,1 +1,4 @@
-![Teavamc · 118 submitted PRs, 53 accepted contributions, 11 open source projects, focus areas, work experience and education](./assets/profile.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/profile-static.svg">
+  <img src="./assets/profile.svg" alt="Teavamc · Open source contributions, focus areas, experience and education">
+</picture>
