@@ -108,11 +108,11 @@ function experience(item, x, y, mobile) {
 function total(x, y, mobile) {
   const offset = mobile ? 109 : 134;
   return `<g transform="translate(${x} ${y})">
-  <text x="-4" y="0" class="count" font-size="${mobile ? 80 : 100}" letter-spacing="-5">${accepted}</text>
+  <text x="-4" y="-5" class="count" font-size="${mobile ? 80 : 100}" letter-spacing="-5">${accepted}</text>
   <text x="${offset}" y="${mobile ? -38 : -46}" font-size="${mobile ? 17 : 20}" letter-spacing="-.55" font-weight="bold">Accepted contributions</text>
   <text x="${offset}" y="${mobile ? -16 : -19}" font-size="${mobile ? 14 : 15}" class="secondary">${merged} merged PRs</text>
   <text x="${offset}" y="2" font-size="${mobile ? 14 : 15}" class="secondary">${credited} co-authored fixes</text>
-  <text x="0" y="31" font-size="14" class="secondary">${scope}</text>
+  <text x="0" y="37" font-size="14" class="secondary">${scope}</text>
 </g>`;
 }
 
@@ -128,7 +128,7 @@ ${mark(current, 571, 43)}
 <text x="40" y="170" class="secondary">across cloud sandboxes, focusing on agent loops and harness performance.</text>
 </g>
 ${rule(40, 201, 860)}
-${total(40, 303, false)}
+${total(40, 301, false)}
 ${breakdown(464, 241, 860, false)}
 ${rule(40, 368, 860)}
 ${previous.map((item, i) => experience(item, [40, 319, 602][i], 406, false)).join('\n')}
@@ -152,7 +152,7 @@ ${mark(current, 20, 73, 15)}
 <text x="20" y="253" class="secondary">and harness performance.</text>
 </g>
 ${rule(20, 279, 360)}
-${total(20, 361, true)}
+${total(20, 357, true)}
 ${breakdown(20, 429, 360, true)}
 ${rule(20, 547, 360)}
 ${previous.map((item, i) => experience(item, 20, 581 + 56*i, true)).join('\n')}

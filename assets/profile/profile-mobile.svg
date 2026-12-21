@@ -32,12 +32,12 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #fff }
 <text x="20" y="253" class="secondary">and harness performance.</text>
 </g>
 <path d="M20 279H360" stroke="#303030"/>
-<g transform="translate(20 361)">
-  <text x="-4" y="0" class="count" font-size="80" letter-spacing="-5">50</text>
+<g transform="translate(20 357)">
+  <text x="-4" y="-5" class="count" font-size="80" letter-spacing="-5">50</text>
   <text x="109" y="-38" font-size="17" letter-spacing="-.55" font-weight="bold">Accepted contributions</text>
   <text x="109" y="-16" font-size="14" class="secondary">35 merged PRs</text>
   <text x="109" y="2" font-size="14" class="secondary">15 co-authored fixes</text>
-  <text x="0" y="31" font-size="14" class="secondary">118 PRs submitted across 11 projects</text>
+  <text x="0" y="37" font-size="14" class="secondary">118 PRs submitted across 11 projects</text>
 </g>
 <g>
   <image x="20" y="414" width="16" height="20" filter="url(#mono)" href="data:image/png;base64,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"/>
