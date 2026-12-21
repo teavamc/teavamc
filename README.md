@@ -1,10 +1,8 @@
 <!-- profile:start -->
 <a href="https://teavamc.github.io/">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/profile/compact-dark.svg">
-    <source media="(max-width: 600px)" srcset="./assets/profile/compact-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/header-dark.svg">
-    <img src="./assets/profile/header-light.svg" width="100%" alt="Read the source. Share the findings. 118 PRs across 11 repositories. 49 accepted contributions including 34 merged PRs and 15 co-authored fixes.">
+    <source media="(max-width: 600px)" srcset="./assets/profile/compact-dark.svg">
+    <img src="./assets/profile/header-dark.svg" width="100%" alt="118 submitted, 49 accepted contributions (34 merged PRs and 15 verified co-authored fixes), 11 public upstream repositories. Top submitted: Multica 32, OpenSandbox 20, AgentTeams 18, Apache Dubbo 12. Accepted: Multica 20, AgentTeams 18, DeerFlow 7, OpenSandbox 4. Focus areas include agent harnesses, cloud sandboxes, agent loops, scheduling, MCP, PostgreSQL, observability, SDK integrations, and UI state.">
   </picture>
 </a>
 <!-- profile:end -->
@@ -22,7 +20,7 @@
 </p>
 <!-- papers:end -->
 
-[Open Source Contributions ↗](https://teavamc.github.io/contributions/) · Before and after in local tests · [All upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests) · [Breakdown](./assets/upstream-contributions.svg)
+[Open Source Contributions ↗](https://teavamc.github.io/contributions/) · Before and after in local tests · [All upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests) · [All projects and focus areas](./assets/profile/header-dark.svg)
 
 <!-- reports:start -->
 <p align="center">

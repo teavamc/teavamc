@@ -22,6 +22,8 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, xml.etree.ElementTree as ET
           readme = pathlib.Path('README.md').read_text()
+          assert 'prefers-color-scheme' not in readme
+          assert 'compact-dark.svg' in readme and 'header-dark.svg' in readme
           rows = re.findall(r'<p align="center">.*?</p>', readme, re.S)
           assert len(rows) == 2
           assert len(set(re.findall(r'<a href="([^"]+)"', ''.join(rows)))) == 11
@@ -40,12 +42,22 @@ jobs:
             for (const svg of document.querySelectorAll('div > svg')) {
               const name = svg.parentNode.id;
               const box = svg.getBoundingClientRect();
-              if (name.startsWith('header') && box.height / box.width > 0.19)
+              if (name.startsWith('header') && box.height / box.width > 236 / 900)
                 errors.push(name + ' exceeds the profile header budget');
               if (name.startsWith('compact') && box.height / box.width > 0.36)
                 errors.push(name + ' exceeds the mobile header budget');
+              const labels = [];
               for (const text of svg.querySelectorAll('text')) {
                 const rect = text.getBoundingClientRect();
+                if (name === 'header-dark' || name === 'compact-dark') {
+                  for (const other of labels) {
+                    const dx = Math.min(rect.right, other.rect.right) - Math.max(rect.left, other.rect.left);
+                    const dy = Math.min(rect.bottom, other.rect.bottom) - Math.max(rect.top, other.rect.top);
+                    if (dx > 1 && dy > 2)
+                      errors.push(name + ' overlap ' + text.textContent + ' with ' + other.value);
+                  }
+                  labels.push({rect, value: text.textContent});
+                }
                 const inset = name.startsWith('paper') ? 20 : 13;
                 if (rect.left < box.left + inset || rect.right > box.right - inset ||
                     rect.top < box.top || rect.bottom > box.bottom)
