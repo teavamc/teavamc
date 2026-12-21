@@ -1,5 +1,7 @@
 # Profile layouts
 
+[View six taller alternatives](./tall/)
+
 [Open A at full size](./portrait.svg)　·　[Open B at full size](./work.svg)　·　[Full profile and links](../PROFILE.md)
 
 | A · Profile | B · Selected fixes |
