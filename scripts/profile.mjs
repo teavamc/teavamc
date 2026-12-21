@@ -59,8 +59,8 @@ ${ranking('ACCEPTED', accepted, landed, 112, '#a3c6ff')}
 </g>
 <g transform="translate(612 29)" fill="#ccd5e1">
   <text class="kicker">FOCUS AREAS</text>
-  <text y="38" font-size="26" font-weight="bold" fill="#f0f6ff" letter-spacing="-1">Agent Harness</text>
-  <text y="65" font-size="26" font-weight="bold" fill="#f0f6ff" letter-spacing="-.6">Cloud Sandboxes</text>
+  <text y="35" font-size="26" font-weight="bold" fill="#f0f6ff" letter-spacing="-1">Agent Harness</text>
+  <text y="68" font-size="26" font-weight="bold" fill="#f0f6ff" letter-spacing="-.6">Cloud Sandboxes</text>
     <g font-size="12.5">
     <text y="98">Agent Loops</text><text x="145" y="98">Multi-Agent</text>
     <text y="118">Workflow Scheduling</text><text x="145" y="118">Context &amp; Skills</text>
