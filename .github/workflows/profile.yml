@@ -27,8 +27,8 @@ jobs:
           assert 'prefers-color-scheme' not in readme
           assert 'compact-dark.svg' in readme and 'header-dark.svg' in readme
           test = '<!doctype html><meta charset="utf-8"><body style="font:16px Arial">'
-          for name in ('header-dark.svg', 'compact-dark.svg'):
-              path = pathlib.Path('assets/profile', name)
+          for path in sorted(pathlib.Path('assets/profile').glob('*.svg')):
+              assert f'./{path}' in readme, f'Unused profile artwork {path}'
               ET.parse(path)
               test += f'<div id="{path.stem}">{path.read_text()}</div>'
           pathlib.Path('test.html').write_text(test + """
@@ -42,6 +42,11 @@ jobs:
                 errors.push(name + ' exceeds the profile header budget');
               if (name.startsWith('compact') && box.height / box.width > 0.36)
                 errors.push(name + ' exceeds the mobile header budget');
+              if (name.startsWith('experience') || name.startsWith('education')) {
+                const mobile = name.endsWith('-mobile');
+                if (box.height > (mobile ? 40 : 52) || box.width !== (mobile ? 380 : 900))
+                  errors.push(name + ' exceeds section dimensions');
+              }
               const labels = [];
               for (const text of svg.querySelectorAll('text')) {
                 const rect = text.getBoundingClientRect();

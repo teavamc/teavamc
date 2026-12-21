@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="52" viewBox="0 0 900 52" role="img">
+<title>Education</title>
+<style>
+text { font-family: Arial, "Liberation Sans", sans-serif }
+.display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
+.label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
+</style>
+<defs>
+<linearGradient id="sky" x2="1" y2=".35"><stop stop-color="#0c1428"/><stop offset=".5" stop-color="#060913"/><stop offset="1" stop-color="#0b0e20"/></linearGradient>
+<linearGradient id="ice" x2=".18" y2="1"><stop stop-color="#f5fcff"/><stop offset=".45" stop-color="#d4e8ff"/><stop offset="1" stop-color="#80a9ff"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#354e77"/><stop offset=".5" stop-color="#212c45"/><stop offset="1" stop-color="#504f81"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#517dff" stop-opacity=".27"/><stop offset="1" stop-color="#517dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="limb"><stop stop-color="#719dfd" stop-opacity="0"/><stop offset=".55" stop-color="#93caff"/><stop offset="1" stop-color="#ac99ff" stop-opacity=".18"/></linearGradient>
+<filter id="glow" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<style>
+.kicker { font-size:11px; letter-spacing:1.45px; font-weight:600; fill:#afc6ec }
+</style>
+<defs>
+<clipPath id="frame"><rect x=".5" y=".5" width="899" height="51" rx="7"/></clipPath>
+<linearGradient id="night"><stop stop-color="#0c1831"/><stop offset=".48" stop-color="#080d19"/><stop offset="1" stop-color="#111932"/></linearGradient>
+<linearGradient id="dawn"><stop stop-color="#5d94fb"/><stop offset=".27" stop-color="#d6fbff"/><stop offset=".58" stop-color="#7195ee"/><stop offset="1" stop-color="#21274a"/></linearGradient>
+<radialGradient id="atmosphere"><stop stop-color="#a6a3ff"/><stop offset="1" stop-color="#a6a3ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="planet"><stop offset=".79" stop-color="#070e20"/><stop offset=".91" stop-color="#102247"/><stop offset=".976" stop-color="#214f9e"/><stop offset="1" stop-color="#649cef"/></radialGradient>
+<radialGradient id="flare"><stop stop-color="#f2fbff"/><stop offset=".23" stop-color="#a6a3ff" stop-opacity=".75"/><stop offset="1" stop-color="#428dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x2=".2" y2="1"><stop stop-color="#f0f9ff"/><stop offset="1" stop-color="#9aaaff"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#0c1831"/><stop offset="1" stop-color="#0c1831" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="900" height="52" fill="url(#night)"/>
+<g transform="translate(432 0) scale(1)">
+  <ellipse cx="353" cy="52" rx="251" ry="89" fill="url(#halo)"/>
+  <g stroke-linecap="round" stroke="#d2e5ff" fill="none">
+    <path d="M47 3h.1M130 47h.1M213 25h.1M296 29h.1M379 13h.1M462 23h.1M68 13h.1M151 29h.1M234 25h.1M317 47h.1M400 3h.1M6 31h.1M89 39h.1M172 27h.1M255 41h.1M338 35h.1M421 9h.1M27 9h.1M110 35h.1M193 41h.1M276 27h.1M359 39h.1M442 31h.1M48 3h.1M131 47h.1M214 25h.1M297 29h.1M380 13h.1M463 23h.1M69 13h.1M152 29h.1M235 25h.1M318 47h.1M401 3h.1M7 31h.1M90 39h.1M173 27h.1M256 41h.1M339 35h.1M422 9h.1M28 9h.1M111 35h.1M194 41h.1M277 27h.1M360 39h.1M443 31h.1M49 3h.1M132 47h.1M215 25h.1M298 29h.1M381 13h.1M464 23h.1M70 13h.1M153 29h.1M236 25h.1M319 47h.1M402 3h.1M8 31h.1M91 39h.1M174 27h.1M257 41h.1M340 35h.1M423 9h.1M29 9h.1" opacity=".52" stroke-width=".9"/>
+    <path d="M112 35h.1M195 41h.1M278 27h.1M361 39h.1M444 31h.1M50 3h.1M133 47h.1M216 25h.1M299 29h.1M382 13h.1M465 23h.1M71 13h.1M154 29h.1M237 25h.1M320 47h.1M403 3h.1M9 31h.1M92 39h.1M175 27h.1" opacity=".87" stroke-width="1.5"/>
+  </g>
+  
+    <ellipse cx="326" cy="32" rx="146" ry="52" fill="url(#atmosphere)"/>
+    <circle cx="334" cy="26" r="26" fill="url(#flare)" opacity=".67"/>
+    <circle cx="334" cy="26" r="13" fill="url(#moon)"/>
+    <path fill="#4b568b" d="M70 53 L158 41 L202 44 L238 35 L280 41 L304 33 L318 36 L329 32 L342 35 L370 24 L389 34 L427 24 L480 41 V54Z"/>
+    <path fill="#24365e" d="M54 54 L152 49 L204 38 L223 41 L264 26 L293 38 L303 36 L325 43 L358 33 L376 39 L408 20 L453 34 L480 37 V54Z"/>
+    <path fill="#12213f" d="M125 54 L192 45 L208 47 L226 39 L238 42 L265 30 L292 43 L318 47 L353 42 L393 33 L399 36 L434 21 L480 33 V54Z"/>
+    <path fill="#080e20" d="M176 53 L226 45 L238 47 L267 40 L307 50 L340 46 L384 39 L401 42 L445 28 L480 23 V54Z"/>
+    <path fill="none" stroke="#b9d5ff" stroke-width=".7" opacity=".75" d="M239 35 L264 26 L281 33 M346 34 L370 24 L381 30 M386 33 L408 20 L425 25"/>
+  
+</g>
+<rect width="384" height="52" fill="url(#veil)"/>
+<text x="22" y="33" font-size="21" letter-spacing="-.45" font-weight="bold" fill="url(#ice)">Education</text>
+</g>
+<rect x=".5" y=".5" width="899" height="51" rx="7" fill="none" stroke="url(#edge)"/>
+</svg>

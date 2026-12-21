@@ -102,6 +102,70 @@ ${rows.map(({name, n}, j) => `<text y="${19 + 16*j}" font-size="13">${escape(nam
 </g>`).join('\n')}
 <text x="190" text-anchor="middle" y="125" font-size="12.5" fill="#b9d2ff">${breakdown} · ${repos} projects</text>`);
 
+// Two panoramic headings. Keep the illustrations at the right edge so the
+// title stays clear on both desktop and the narrower phone crop.
+function chapter(name, title, width) {
+  const compact = width < 600;
+  const h = compact ? 40 : 52;
+  const work = name === 'experience';
+  const fill = work ? '#77baff' : '#a6a3ff';
+  const scene = work ? `
+    <circle cx="365" cy="131" r="119" fill="url(#atmosphere)" opacity=".65"/>
+    <circle cx="365" cy="131" r="113" fill="url(#planet)" stroke="#8ad4ff" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="365" cy="131" r="113" fill="url(#planet)" stroke="url(#dawn)" stroke-width="1"/>
+    <ellipse cx="296" cy="41.6" rx="58" ry="19" fill="url(#flare)" transform="rotate(-32 296 41.6)"/>
+    <path d="M116 59 Q316 41 458 -9" stroke="url(#limb)" fill="none" stroke-width=".85"/>
+    <path d="M150 64 Q329 42 470 0" stroke="url(#limb)" fill="none" opacity=".38" stroke-width=".6"/>
+    <circle cx="375" cy="16.7" r="9" fill="url(#flare)"/>
+    <path d="M375 10 L376 15.7 L382 16.7 L376 17.7 L375 23 L374 17.7 L368 16.7 L374 15.7Z" fill="#ecfaff"/>
+  ` : `
+    <ellipse cx="326" cy="32" rx="146" ry="52" fill="url(#atmosphere)"/>
+    <circle cx="334" cy="26" r="26" fill="url(#flare)" opacity=".67"/>
+    <circle cx="334" cy="26" r="13" fill="url(#moon)"/>
+    <path fill="#4b568b" d="M70 53 L158 41 L202 44 L238 35 L280 41 L304 33 L318 36 L329 32 L342 35 L370 24 L389 34 L427 24 L480 41 V54Z"/>
+    <path fill="#24365e" d="M54 54 L152 49 L204 38 L223 41 L264 26 L293 38 L303 36 L325 43 L358 33 L376 39 L408 20 L453 34 L480 37 V54Z"/>
+    <path fill="#12213f" d="M125 54 L192 45 L208 47 L226 39 L238 42 L265 30 L292 43 L318 47 L353 42 L393 33 L399 36 L434 21 L480 33 V54Z"/>
+    <path fill="#080e20" d="M176 53 L226 45 L238 47 L267 40 L307 50 L340 46 L384 39 L401 42 L445 28 L480 23 V54Z"/>
+    <path fill="none" stroke="#b9d5ff" stroke-width=".7" opacity=".75" d="M239 35 L264 26 L281 33 M346 34 L370 24 L381 30 M386 33 L408 20 L425 25"/>
+  `;
+  const stars = Array.from({ length: 83 }, (_, i) => {
+    const x = (i * 83 + 47) % 477;
+    const y = 3 + (i * i * 13 + i * 31) % 46;
+    return `M${x} ${y}h.1`;
+  });
+  const label = compact ? `${name}-mobile` : name;
+  image(label, width, h, title, `${defs}
+<defs>
+<clipPath id="frame"><rect x=".5" y=".5" width="${width-1}" height="${h-1}" rx="7"/></clipPath>
+<linearGradient id="night"><stop stop-color="#0c1831"/><stop offset=".48" stop-color="#080d19"/><stop offset="1" stop-color="#111932"/></linearGradient>
+<linearGradient id="dawn"><stop stop-color="#5d94fb"/><stop offset=".27" stop-color="#d6fbff"/><stop offset=".58" stop-color="#7195ee"/><stop offset="1" stop-color="#21274a"/></linearGradient>
+<radialGradient id="atmosphere"><stop stop-color="${fill}"/><stop offset="1" stop-color="${fill}" stop-opacity="0"/></radialGradient>
+<radialGradient id="planet"><stop offset=".79" stop-color="#070e20"/><stop offset=".91" stop-color="#102247"/><stop offset=".976" stop-color="#214f9e"/><stop offset="1" stop-color="#649cef"/></radialGradient>
+<radialGradient id="flare"><stop stop-color="#f2fbff"/><stop offset=".23" stop-color="${fill}" stop-opacity=".75"/><stop offset="1" stop-color="#428dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x2=".2" y2="1"><stop stop-color="#f0f9ff"/><stop offset="1" stop-color="#9aaaff"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#0c1831"/><stop offset="1" stop-color="#0c1831" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="${width}" height="${h}" fill="url(#night)"/>
+<g transform="translate(${width-h*9} 0) scale(${h/52})">
+  <ellipse cx="353" cy="52" rx="251" ry="89" fill="url(#halo)"/>
+  <g stroke-linecap="round" stroke="#d2e5ff" fill="none">
+    <path d="${stars.slice(0,64).join('')}" opacity=".52" stroke-width=".9"/>
+    <path d="${stars.slice(64).join('')}" opacity=".87" stroke-width="1.5"/>
+  </g>
+  ${scene}
+</g>
+<rect width="${compact ? 200 : 384}" height="${h}" fill="url(#veil)"/>
+<text x="${compact ? 16 : 22}" y="${compact ? 26 : 33}" font-size="${compact ? 17 : 21}" letter-spacing="-.45" font-weight="bold" fill="url(#ice)">${title}</text>
+</g>
+<rect x=".5" y=".5" width="${width-1}" height="${h-1}" rx="7" fill="none" stroke="url(#edge)"/>`);
+}
+
+for (const width of [900, 380]) {
+  chapter('experience', 'Experience', width);
+  chapter('education', 'Education', width);
+}
+
 const block = `<!-- profile:start -->
 <a href="${root}/">
   <picture>
