@@ -2,6 +2,8 @@
 
 [Engineering notes](https://teavamc.github.io/) · [Open source contributions](https://teavamc.github.io/contributions/) · [All upstream PRs](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
+[Project rankings, repository logos and technical focus areas](./assets/upstream-contributions.svg)
+
 ## Experience
 
 <img src="./assets/logos/alipay-inline.png" alt="" width="16" height="20" align="absmiddle"> **Alipay (Ant Group)** · Technical Expert  

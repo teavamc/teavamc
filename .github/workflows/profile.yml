@@ -39,9 +39,12 @@ jobs:
                       if value.startswith('url(#'):
                           assert value.endswith(')') and value[5:-1] in ids, value
               text = ' '.join(''.join(node.itertext()) for node in root.findall('.//{*}text'))
-              for label in ('SUBMITTED PRs', 'ACCEPTED', 'EXPERIENCE', 'EDUCATION',
+              for label in ('PRs submitted', 'Accepted contributions', 'Agent harnesses',
                             'Alipay', 'YOUZAN', 'BYAI', 'SeeNew', 'HUNAU', 'Hunan Normal'):
                   assert label in text, (name, label)
+              ticks = sum(p.get('d','').count('v13') for p in root.findall('.//{*}path'))
+              total = next(n.text for n in root.findall('.//{*}text') if n.get('class') == 'count')
+              assert ticks == int(total), (name, ticks, total)
               assert all(i.get('href', '').startswith('data:image/') for i in root.findall('.//{*}image'))
               test += f'<div id="{name}">{path.read_text()}</div>'
           pathlib.Path('test.html').write_text(test + """
