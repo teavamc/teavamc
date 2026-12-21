@@ -119,7 +119,7 @@ const orbit = `<g mask="url(#horizon)">
     <ellipse cx="296" cy="41.6" rx="58" ry="19" fill="url(#flare)" transform="rotate(-32 296 41.6)"/>
     <path d="M116 59 Q316 41 458 -9" stroke="url(#limb)" fill="none" stroke-width=".85"/>
     <path d="M150 64 Q329 42 470 0" stroke="url(#limb)" fill="none" opacity=".38" stroke-width=".6"/>
-    <circle cx="375" cy="16.7" r="9" fill="url(#flare"/>
+    <circle cx="375" cy="16.7" r="9" fill="url(#flare)"/>
     <path d="M375 10 L376 15.7 L382 16.7 L376 17.7 L375 23 L374 17.7 L368 16.7 L374 15.7Z" fill="#ecfaff"/>
 </g>`;
 const mountains = `${stars}

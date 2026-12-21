@@ -33,6 +33,11 @@ jobs:
               path = pathlib.Path('assets/profile', name + '.svg')
               assert f'./{path}' in readme
               root = ET.parse(path).getroot()
+              ids = {node.get('id') for node in root.iter() if 'id' in node.attrib}
+              for node in root.iter():
+                  for value in node.attrib.values():
+                      if value.startswith('url(#'):
+                          assert value.endswith(')') and value[5:-1] in ids, value
               text = ' '.join(root.itertext())
               for label in ('SUBMITTED PRs', 'ACCEPTED', 'Experience', 'Education',
                             'Alipay', 'YOUZAN', 'BYAI', 'SeeNew', 'HUNAU', 'Hunan Normal'):
