@@ -1,40 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="208" viewBox="0 0 820 208" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="148" viewBox="0 0 820 148" role="img">
 <title>Read the source. Share the findings. 118 PRs across 11 repositories. 49 accepted contributions including 34 merged PRs and 15 co-authored fixes.</title>
 <style>
 text { font-family: Arial, "Liberation Sans", sans-serif }
-.copy { font-family: "Times New Roman", "Liberation Serif", serif }
 .display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
 .label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
 </style>
 
-<rect width="820" height="208" fill="#faf8f2"/>
-<g transform="translate(30 38)" fill="#191915">
-  <text font-weight="900" font-size="17" letter-spacing="-.9" transform="skewX(-14)" stroke="currentColor" stroke-width=".35" color="#191915">TEAVAMC</text>
-  <g class="display" font-size="52">
-    <text class="display" y="61">Read the source.</text>
-    <text class="display" font-style="italic" y="112" fill="#656159">Share the findings.</text>
-  </g>
+<rect width="820" height="148" fill="#faf8f2"/>
+<g transform="translate(26 33)" fill="#191915">
+  <text font-weight="900" font-size="16" letter-spacing="-.8" transform="skewX(-14)" stroke="#191915" stroke-width=".35">TEAVAMC</text>
+  <text class="display" y="43" font-size="41">Read the source.</text>
+  <text class="display" y="83" font-style="italic" font-size="41" fill="#656159">Share the findings.</text>
 </g>
-<g transform="translate(448 39)" fill="#191915">
-  <text class="label" fill="#895915" font-size="13" letter-spacing="1">49 ACCEPTED CONTRIBUTIONS</text>
-  <path d="M0 15H342M0 95H342" stroke="#895915" opacity=".45"/>
-  <g transform="translate(0 46)">
-    <text font-size="16" font-weight="bold">Multica</text>
-    <text x="159" text-anchor="end" class="label" font-size="16" fill="#895915">20</text>
+<g transform="translate(452 29)" fill="#191915">
+  <text class="label" fill="#895915" font-size="13" letter-spacing=".8">49 ACCEPTED CONTRIBUTIONS</text>
+  <path d="M0 10H340" stroke="#895915" opacity=".45"/>
+  <g transform="translate(0 31)">
+    <text font-size="15" font-weight="bold">Multica</text>
+    <text x="159" text-anchor="end" class="label" font-size="15" fill="#895915">20</text>
   </g>
-  <g transform="translate(181 46)">
-    <text font-size="16" font-weight="bold">AgentTeams</text>
-    <text x="159" text-anchor="end" class="label" font-size="16" fill="#895915">18</text>
+  <g transform="translate(181 31)">
+    <text font-size="15" font-weight="bold">AgentTeams</text>
+    <text x="159" text-anchor="end" class="label" font-size="15" fill="#895915">18</text>
   </g>
-  <g transform="translate(0 76)">
-    <text font-size="16" font-weight="bold">DeerFlow</text>
-    <text x="159" text-anchor="end" class="label" font-size="16" fill="#895915">7</text>
+  <g transform="translate(0 53)">
+    <text font-size="15" font-weight="bold">DeerFlow</text>
+    <text x="159" text-anchor="end" class="label" font-size="15" fill="#895915">7</text>
   </g>
-  <g transform="translate(181 76)">
-    <text font-size="16" font-weight="bold">OpenSandbox</text>
-    <text x="159" text-anchor="end" class="label" font-size="16" fill="#895915">4</text>
+  <g transform="translate(181 53)">
+    <text font-size="15" font-weight="bold">OpenSandbox</text>
+    <text x="159" text-anchor="end" class="label" font-size="15" fill="#895915">4</text>
   </g>
-  <text font-size="14" fill="#656159" y="119">34 merged PRs · 15 co-authored fixes</text>
-  <text font-size="14" fill="#656159" y="140">118 PRs submitted across 11 repositories</text>
+  <text font-size="13" fill="#656159" y="76">34 merged PRs · 15 co-authored fixes</text>
+  <text font-size="13" fill="#656159" y="95">118 PRs across 11 repositories</text>
 </g>
 </svg>

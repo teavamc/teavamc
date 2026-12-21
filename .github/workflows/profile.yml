@@ -26,6 +26,8 @@ jobs:
           assert len(rows) == 2
           assert len(set(re.findall(r'<a href="([^"]+)"', ''.join(rows)))) == 11
           test = '<!doctype html><meta charset="utf-8"><body style="font:16px Arial">'
+          assert '<details>' in readme and '<details open' not in readme
+          assert readme.index('<details>') < readme.index(rows[0]) < readme.index(rows[1]) < readme.index('</details>') < readme.index('**Currently**')
           for width in (820, 320):
               test += f'<section style="width:{width}px">' + ''.join(rows) + '</section>'
           for path in sorted(pathlib.Path('assets/profile').glob('*.svg')):
@@ -38,6 +40,10 @@ jobs:
             for (const svg of document.querySelectorAll('div > svg')) {
               const name = svg.parentNode.id;
               const box = svg.getBoundingClientRect();
+              if (name.startsWith('header') && box.height / box.width > 0.19)
+                errors.push(name + ' exceeds the profile header budget');
+              if (name.startsWith('compact') && box.height / box.width > 0.36)
+                errors.push(name + ' exceeds the mobile header budget');
               for (const text of svg.querySelectorAll('text')) {
                 const rect = text.getBoundingClientRect();
                 const inset = name.startsWith('paper') ? 20 : 13;
@@ -51,8 +57,9 @@ jobs:
               if (imgs.some(i => !i.naturalWidth) || row.scrollWidth > row.clientWidth)
                 errors.push('Missing or overflowing image');
               const lines = new Set(imgs.map(i => i.offsetTop));
-              if (row.clientWidth === 820 && lines.size !== (imgs.length === 3 ? 1 : 2))
-                errors.push('Unexpected number of desktop rows ' + lines.size);
+              const expected = row.clientWidth === 820 ? [1, 2] : [3, 4];
+              if (lines.size !== expected[imgs.length === 3 ? 0 : 1])
+                errors.push('Unexpected number of rows at ' + row.clientWidth + 'px ' + lines.size);
             }
             document.body.textContent = errors.length ? errors.join(' / ') : 'Layout passed';
           };

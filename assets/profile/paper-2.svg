@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="248" height="342" viewBox="0 0 248 342" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="232" viewBox="0 0 208 232" role="img">
 <title>The joy of getting one Multica comment down to six buffers</title>
 <style>
 text { font-family: Arial, "Liberation Sans", sans-serif }
-.copy { font-family: "Times New Roman", "Liberation Serif", serif }
 .display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
 .label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
 </style>
@@ -14,9 +13,9 @@ text { font-family: Arial, "Liberation Sans", sans-serif }
   </linearGradient>
   <filter id="lift" x="-15%" y="-10%" width="130%" height="125%"><feDropShadow dx="1" dy="3" stdDeviation="3" flood-opacity=".18"/></filter>
 </defs>
-<g transform="rotate(0.8 124 171) translate(12 10)">
-  <path d="M0 0H224V307Q224 319 211 320H0Z" fill="url(#stock)" stroke="#9e9174" stroke-opacity=".36" filter="url(#lift)"/>
-  <svg x="181" y="19" width="23" height="23" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g transform="rotate(0.8 104 116) translate(10 8)">
+  <path d="M0 0H188V204Q188 214 177 214H0Z" fill="url(#stock)" stroke="#9e9174" stroke-opacity=".36" filter="url(#lift)"/>
+  <svg x="155" y="13" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   
   <defs>
     <linearGradient id="foil" x1="0" y1=".1" x2=".86" y2=".94">
@@ -28,19 +27,14 @@ text { font-family: Arial, "Liberation Sans", sans-serif }
   </defs>
   <g fill="url(#foil)"><rect width="100" height="100" rx="22.5"/><path fill="#f6f3e9" transform="translate(15 15) scale(.7)" d="M42 50L42 0.644A50 50 0 0 1 58 0.644L58 50ZM44.343 44.343L79.243 9.443A50 50 0 0 1 90.557 20.757L55.657 55.657ZM50 42L99.356 42A50 50 0 0 1 99.356 58L50 58ZM55.657 44.343L90.557 79.243A50 50 0 0 1 79.243 90.557L44.343 55.657ZM58 50L58 99.356A50 50 0 0 1 42 99.356L42 50ZM55.657 55.657L20.757 90.557A50 50 0 0 1 9.443 79.243L44.343 44.343ZM50 58L0.644 58A50 50 0 0 1 0.644 42L50 42ZM44.343 55.657L9.443 20.757A50 50 0 0 1 20.757 9.443L55.657 44.343Z"/></g>
 </svg>
-  <path d="M18 53H206M18 279H206" stroke="#a38e63" stroke-opacity=".74"/>
-  <text class="label" x="18" y="36" font-size="13" fill="#815515" letter-spacing=".65">MULTICA</text>
-  <g transform="translate(18 0)" fill="#231f19" font-size="23">
-    <text class="display" x="0" y="82">The joy of getting</text>
-    <text class="display" x="0" y="106">one Multica</text>
-    <text class="display" x="0" y="130">comment down to</text>
-    <text class="display" x="0" y="154">six buffers</text>
+  <path d="M14 41H174M14 179H174" stroke="#a38e63" stroke-opacity=".74"/>
+  <text class="label" x="14" y="26" font-size="12" fill="#815515" letter-spacing=".65">MULTICA</text>
+  <g transform="translate(14 0)" fill="#231f19" font-size="19">
+    <text class="display" x="0" y="67">The joy of getting</text>
+    <text class="display" x="0" y="88">one Multica</text>
+    <text class="display" x="0" y="109">comment down to</text>
+    <text class="display" x="0" y="130">six buffers</text>
   </g>
-  <g transform="translate(18 0)" fill="#534d42" font-size="14" letter-spacing="-.1">
-    <text class="copy" x="0" y="229">Today I got it down from</text>
-    <text class="copy" x="0" y="247">11,368 to 6 for one MCP</text>
-    <text class="copy" x="0" y="265">comment lookup.</text>
-  </g>
-  <g font-size="12.5" fill="#534b3b"><text x="18" y="302">Dec 17, 2026</text><text x="206" y="302" text-anchor="end">4 min</text></g>
+  <g font-size="12" fill="#534b3b"><text x="14" y="201">Dec 17, 2026</text><text x="174" y="201" text-anchor="end">4 min</text></g>
 </g>
 </svg>

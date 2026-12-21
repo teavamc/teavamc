@@ -13,7 +13,6 @@ const image = (name, w, h, title, body) => {
 <title>${escape(title)}</title>
 <style>
 text { font-family: Arial, "Liberation Sans", sans-serif }
-.copy { font-family: "Times New Roman", "Liberation Serif", serif }
 .display { font-family: "Times New Roman", "Liberation Serif", serif; letter-spacing: -.04em }
 .label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: bold }
 </style>
@@ -30,29 +29,36 @@ if (+merged + +credited !== +accepted || projects.length !== 4 || projects.reduc
 const overview = `Read the source. Share the findings. ${submitted} PRs across ${repos} repositories. ${accepted} accepted contributions including ${merged} merged PRs and ${credited} co-authored fixes.`;
 for (const dark of [false, true]) {
   const [paper, ink, muted, gold] = dark ? ['#151513', '#f6f1e6', '#beb8ab', '#eac27d'] : ['#faf8f2', '#191915', '#656159', '#895915'];
-  for (const small of [false, true]) {
-    const w = small ? 390 : 820;
-    const h = small ? 320 : 208;
-    image((small ? 'compact-' : 'header-') + (dark ? 'dark' : 'light'), w, h, overview, `
-<rect width="${w}" height="${h}" fill="${paper}"/>
-<g transform="translate(${small ? '23 30' : '30 38'})" fill="${ink}">
-  <text font-weight="900" font-size="17" letter-spacing="-.9" transform="skewX(-14)" stroke="currentColor" stroke-width=".35" color="${ink}">TEAVAMC</text>
-  <g class="display" font-size="${small ? 43 : 52}">
-    <text class="display" y="${small ? 49 : 61}">Read the source.</text>
-    <text class="display" font-style="italic" y="${small ? 91 : 112}" fill="${muted}">Share the findings.</text>
-  </g>
-</g>
-<g transform="translate(${small ? '23 163' : '448 39'})" fill="${ink}">
-  <text class="label" fill="${gold}" font-size="13" letter-spacing="1">${accepted} ACCEPTED CONTRIBUTIONS</text>
-  <path d="M0 15H342M0 95H342" stroke="${gold}" opacity=".45"/>
-  ${projects.map(([, name, n], i) => `<g transform="translate(${i % 2 * 181} ${46 + Math.floor(i / 2) * 30})">
-    <text font-size="16" font-weight="bold">${escape(name.trim())}</text>
-    <text x="159" text-anchor="end" class="label" font-size="16" fill="${gold}">${n}</text>
+  const stats = `<text class="label" fill="${gold}" font-size="13" letter-spacing=".8">${accepted} ACCEPTED CONTRIBUTIONS</text>
+  <path d="M0 10H340" stroke="${gold}" opacity=".45"/>
+  ${projects.map(([, name, n], i) => `<g transform="translate(${i % 2 * 181} ${31 + Math.floor(i / 2) * 22})">
+    <text font-size="15" font-weight="bold">${escape(name.trim())}</text>
+    <text x="159" text-anchor="end" class="label" font-size="15" fill="${gold}">${n}</text>
   </g>`).join('\n  ')}
-  <text font-size="14" fill="${muted}" y="119">${merged} merged PRs · ${credited} co-authored fixes</text>
-  <text font-size="14" fill="${muted}" y="140">${submitted} PRs submitted across ${repos} repositories</text>
+  <text font-size="13" fill="${muted}" y="76">${merged} merged PRs · ${credited} co-authored fixes</text>`;
+  const wordmark = `<text font-weight="900" font-size="16" letter-spacing="-.8" transform="skewX(-14)" stroke="${ink}" stroke-width=".35">TEAVAMC</text>`;
+  const total = `${submitted} PRs across ${repos} repositories`;
+  const scheme = dark ? 'dark' : 'light';
+  image('header-' + scheme, 820, 148, overview, `
+<rect width="820" height="148" fill="${paper}"/>
+<g transform="translate(26 33)" fill="${ink}">
+  ${wordmark}
+  <text class="display" y="43" font-size="41">Read the source.</text>
+  <text class="display" y="83" font-style="italic" font-size="41" fill="${muted}">Share the findings.</text>
+</g>
+<g transform="translate(452 29)" fill="${ink}">
+  ${stats}
+  <text font-size="13" fill="${muted}" y="95">${total}</text>
 </g>`);
-  }
+  image('compact-' + scheme, 380, 134, overview, `
+<rect width="380" height="134" fill="${paper}"/>
+<g transform="translate(20 26)" fill="${ink}">
+  ${wordmark}
+  <text x="340" text-anchor="end" fill="${muted}" font-size="14">${total}</text>
+</g>
+<g transform="translate(20 43)" fill="${ink}">
+  ${stats}
+</g>`);
 }
 
 const index = read(site + '/index.html');
@@ -64,31 +70,28 @@ const link = (url, file, alt) => {
   return `<a href="${root}${url}"><img src="./${dir}/${file}.svg" alt="${escape(alt)}"></a>`;
 };
 
-// Line breaks and excerpts are editorial choices. Check them against the source before writing.
+// Check the line breaks against the full article titles.
 const papers = [
   ['agentteams-task-reliability',
-    ['Keeping task', 'decisions, reports', 'and Matrix delivery', 'consistent in', 'AgentTeams'],
-    ['I cut the wait for a new Matrix', 'message from 5 s to 51 ms with', '50 receipts pending.']],
+    ['Keeping task', 'decisions, reports', 'and Matrix delivery', 'consistent in', 'AgentTeams']],
   ['multica-six-buffers',
-    ['The joy of getting', 'one Multica', 'comment down to', 'six buffers'],
-    ['Today I got it down from', '11,368 to 6 for one MCP', 'comment lookup.']],
+    ['The joy of getting', 'one Multica', 'comment down to', 'six buffers']],
   ['dubbo-mcp-ack',
-    ['How a 43-byte', 'Dubbo reply broke', 'initialize() in the', 'MCP Java SDK'],
-    ['I got the Java client working', 'with the wrong HTTP status.', 'When I fixed the status, the', 'client hung for twenty seconds.']],
+    ['How a 43-byte', 'Dubbo reply broke', 'initialize() in the', 'MCP Java SDK']],
 ];
 
-const paperLinks = papers.map(([slug, headline, excerpt], i) => {
+const paperLinks = papers.map(([slug, headline], i) => {
   const url = '/notes/' + slug + '/';
   const item = index.split('\n').find(line => line.includes('class="sheet" href="' + url + '"'));
-  if (!item || !item.includes(escape(headline.join(' '))) || !item.includes(escape(excerpt.join(' '))))
+  if (!item || !item.includes(escape(headline.join(' '))))
     throw Error('Review cover copy for ' + slug);
   const [, project, mark] = item.match(/press-top"><span>([^<]+)<\/span><img class="engraving" src="(\/brands\/notes\/[a-z-]+\.svg)"/);
   const [, date, time] = item.match(/<time [^>]+>([^<]+)<\/time><span>([^<]+)<\/span>/);
-  const logo = read(site + mark).trim().replace('<svg ', '<svg x="181" y="19" width="23" height="23" ').replace(/<title>.*?<\/title>/, '');
+  const logo = read(site + mark).trim().replace('<svg ', '<svg x="155" y="13" width="18" height="18" ').replace(/<title>.*?<\/title>/, '');
   if (/<script|<image|href=|\son\w+=/i.test(logo)) throw Error('Expected a self-contained project mark');
   const title = headline.join(' ');
   const name = 'paper-' + (i + 1);
-  image(name, 248, 342, title, `
+  image(name, 208, 232, title, `
 <defs>
   <linearGradient id="stock" x2=".94" y2="1">
     <stop stop-color="${['#faf7ee','#f7f1e3','#fcf9f1'][i]}"/><stop offset=".8" stop-color="${['#f5f1e6','#f1eada','#f7f5ee'][i]}"/>
@@ -96,18 +99,15 @@ const paperLinks = papers.map(([slug, headline, excerpt], i) => {
   </linearGradient>
   <filter id="lift" x="-15%" y="-10%" width="130%" height="125%"><feDropShadow dx="1" dy="3" stdDeviation="3" flood-opacity=".18"/></filter>
 </defs>
-<g transform="rotate(${[-1, .8, -.55][i]} 124 171) translate(12 10)">
-  <path d="M0 0H224V307Q224 319 211 320H0Z" fill="url(#stock)" stroke="#9e9174" stroke-opacity=".36" filter="url(#lift)"/>
+<g transform="rotate(${[-1, .8, -.55][i]} 104 116) translate(10 8)">
+  <path d="M0 0H188V204Q188 214 177 214H0Z" fill="url(#stock)" stroke="#9e9174" stroke-opacity=".36" filter="url(#lift)"/>
   ${logo}
-  <path d="M18 53H206M18 279H206" stroke="#a38e63" stroke-opacity=".74"/>
-  <text class="label" x="18" y="36" font-size="13" fill="#815515" letter-spacing=".65">${escape(project.toUpperCase())}</text>
-  <g transform="translate(18 0)" fill="#231f19" font-size="23">
-    ${lines(headline, 82, 24, 'display')}
+  <path d="M14 41H174M14 179H174" stroke="#a38e63" stroke-opacity=".74"/>
+  <text class="label" x="14" y="26" font-size="12" fill="#815515" letter-spacing=".65">${escape(project.toUpperCase())}</text>
+  <g transform="translate(14 0)" fill="#231f19" font-size="19">
+    ${lines(headline, 67, 21, 'display')}
   </g>
-  <g transform="translate(18 0)" fill="#534d42" font-size="14" letter-spacing="-.1">
-    ${lines(excerpt, 265 - (excerpt.length - 1) * 18, 18, 'copy')}
-  </g>
-  <g font-size="12.5" fill="#534b3b"><text x="18" y="302">${escape(date)}</text><text x="206" y="302" text-anchor="end">${escape(time)}</text></g>
+  <g font-size="12" fill="#534b3b"><text x="14" y="201">${escape(date)}</text><text x="174" y="201" text-anchor="end">${escape(time)}</text></g>
 </g>`);
   return link(url, name, project + ' · ' + title + ' · ' + time);
 });
@@ -137,7 +137,7 @@ const notes = picks.map(([project, pr, heading], i) => {
   const label = project + ' #' + pr + ' · ' + item.title + ' · ' + metric + ' ' + delta;
   const name = 'result-' + (i + 1);
   const hue = ['#f5e2a6', '#f7ebc3', '#f3df9d', '#f6e6b7'][(i + Math.floor(i / 4)) % 4];
-  image(name, 186, 186, label, `
+  image(name, 152, 144, label, `
 <defs>
   <linearGradient id="paper" x2=".04" y2="1">
     <stop stop-color="${hue}"/><stop offset=".17" stop-color="#c89530" stop-opacity=".2"/>
@@ -147,22 +147,22 @@ const notes = picks.map(([project, pr, heading], i) => {
     <stop stop-color="#aa7f38" stop-opacity="0"/><stop offset=".46" stop-color="#896432" stop-opacity=".1"/>
     <stop offset=".77" stop-color="#fff9e4"/><stop offset="1" stop-color="#bba069"/>
   </linearGradient>
-  <path id="slip" d="M0 0H166V154Q163 165 130 166H0Z"/>
+  <path id="slip" d="M0 0H138V117Q134 127 107 128H0Z"/>
   <filter id="blur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<g transform="rotate(${[-1.25,.7,-.5,1,.55,-.85,1.1,-.7][i]} 93 93) translate(10 8)">
-  <path d="M4 10H163L164 163L7 169Z" opacity=".22" filter="url(#blur)"/>
+<g transform="rotate(${[-1.25,.7,-.5,1,.55,-.85,1.1,-.7][i]} 76 72) translate(7 6)">
+  <path d="M4 10H135L136 125L7 131Z" opacity=".22" filter="url(#blur)"/>
   <use href="#slip" fill="${hue}"/><use href="#slip" fill="url(#paper)"/><use href="#slip" fill="url(#curl)"/>
-  <g font-size="12" fill="#694919">
-    <text x="12" y="21" font-weight="bold">${escape(project)}</text>
-    <text class="label" x="154" y="21" text-anchor="end">#${pr}</text>
+  <g font-size="11.5" fill="#694919">
+    <text x="9" y="18" font-weight="bold">${escape(project)}</text>
+    <text class="label" x="129" y="18" text-anchor="end">#${pr}</text>
   </g>
-  <g transform="translate(12 0)" font-weight="bold" font-size="18" letter-spacing="-.55" fill="#272318">
-    ${lines(heading, 58, 20)}
+  <g transform="translate(9 0)" font-weight="bold" font-size="16" letter-spacing="-.55" fill="#272318">
+    ${lines(heading, 45, 17)}
   </g>
-  <text x="12" y="115" font-size="13" fill="#584623">${escape(metric)}</text>
-  <text class="label" x="12" y="137" font-size="${delta.length > 15 ? 13 : 14.5}" letter-spacing="-.45" fill="#322810">${escape(delta)}</text>
-  <path d="M12 144 Q73 ${i % 2 ? 139 : 148} ${Math.min(151, 13 + 8 * delta.length)} 143" fill="none" stroke="#96601c" stroke-width="1.25"/>
+  <text x="9" y="86" font-size="12" fill="#584623">${escape(metric)}</text>
+  <text class="label" x="9" y="106" font-size="${delta.length > 15 ? 11.5 : 13}" letter-spacing="-.45" fill="#322810">${escape(delta)}</text>
+  <path d="M9 112 Q54 ${i % 2 ? 109 : 115} ${Math.min(128, 10 + 7 * delta.length)} 111" fill="none" stroke="#96601c" stroke-width="1.25"/>
 </g>`);
   return link(url, name, label);
 });
@@ -179,7 +179,7 @@ const block = `<!-- profile:start -->
 <!-- profile:end -->`;
 const section = (id, value) => `<!-- ${id}:start -->\n<p align="center">\n${value.join('\n')}\n</p>\n<!-- ${id}:end -->`;
 let md = read('README.md');
-for (const [id, value] of [['profile', block], ['papers', section('papers', paperLinks)], ['reports', section('reports', notes)]]) {
+for (const [id, value] of [['profile', block], ['papers', section('papers', paperLinks)], ['reports', section('reports', [...notes.slice(0, 4), '<br>', ...notes.slice(4)])]]) {
   const match = new RegExp('<!-- ' + id + ':start -->[\\s\\S]*?<!-- ' + id + ':end -->');
   if (!match.test(md)) throw Error('Missing README section ' + id);
   md = md.replace(match, () => value);
