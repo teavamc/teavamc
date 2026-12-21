@@ -1,0 +1,72 @@
+name: Verify the public profile image URLs
+on:
+  push:
+    branches: [preview/focus-sphere-eb6579d]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: c9e484303c076b2ddd4d1e05f9e8dcddfc39b609
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright && python -m playwright install chromium
+      - name: Compare live SVG responses and the actual rendered focus area
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import time,base64
+          from urllib.parse import urlsplit
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page(viewport={'width':1450,'height':970},color_scheme='dark',reduced_motion='no-preference')
+              p.set_default_timeout(15000)
+              p.on('response',lambda r:print('SVG response',r.status,urlsplit(r.url).netloc,r.headers.get('age'),r.headers.get('x-cache'),flush=True) if 'profile.svg' in r.url else None)
+              for i in range(7):
+                  r=p.goto('https://github.com/teavamc',wait_until='domcontentloaded')
+                  im=p.locator('article img[alt^="Teavamc"]').first
+                  if im.count():
+                      im.scroll_into_view_if_needed()
+                      im.evaluate('i=>i.decode()')
+                      url=im.evaluate('i=>i.currentSrc')
+                      print('Public README',r.status,'src',url[:190],flush=True)
+                      if 'b9c286e6' in url:
+                          break
+                  time.sleep(6)
+              def check(filename,version):
+                  im.evaluate('i=>i.decode()')
+                  src=im.evaluate('i=>i.currentSrc')
+                  print('Selected',filename,src[:180],flush=True)
+                  result=p.request.get(src)
+                  content=result.body()
+                  print('Fetched bytes',len(content),'matches repository',content==Path('assets',filename).read_bytes(),flush=True)
+                  assert content==Path('assets',filename).read_bytes()
+                  assert b'SDK Integrations' not in content
+                  assert version in src
+              check('profile.svg','b9c286e6')
+              rect=im.bounding_box()
+              def frame():
+                  p.mouse.move(2,2)
+                  box=im.bounding_box()
+                  w,h=box['width'],box['height']
+                  return p.screenshot(type='jpeg',quality=90,clip={'x':box['x']+w*.676,'y':box['y']+h*.012,'width':w*.317,'height':h*.276})
+              initial=frame()
+              print('SHOT publicNow',base64.b64encode(initial).decode(),flush=True)
+              time.sleep(2.5)
+              assert frame()!=initial
+              p.emulate_media(reduced_motion='reduce')
+              p.wait_for_timeout(1500)
+              check('profile-static.svg','eda71be4')
+              static=frame()
+              p.wait_for_timeout(1200)
+              assert static==frame()
+              print('Verified rotating and reduced-motion cards on github.com/teavamc')
+              b.close()
+          PY
