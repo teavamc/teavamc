@@ -38,8 +38,8 @@ jobs:
                   for value in node.attrib.values():
                       if value.startswith('url(#'):
                           assert value.endswith(')') and value[5:-1] in ids, value
-              text = ' '.join(root.itertext())
-              for label in ('SUBMITTED PRs', 'ACCEPTED', 'Experience', 'Education',
+              text = ' '.join(''.join(node.itertext()) for node in root.findall('.//{*}text'))
+              for label in ('SUBMITTED PRs', 'ACCEPTED', 'EXPERIENCE', 'EDUCATION',
                             'Alipay', 'YOUZAN', 'BYAI', 'SeeNew', 'HUNAU', 'Hunan Normal'):
                   assert label in text, (name, label)
               assert all(i.get('href', '').startswith('data:image/') for i in root.findall('.//{*}image'))
