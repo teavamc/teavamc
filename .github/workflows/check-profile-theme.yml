@@ -47,13 +47,16 @@ jobs:
                   p.evaluate('v=>document.documentElement.style.colorScheme=v',mode)
                   p.wait_for_timeout(360)
                   return p.screenshot()
-              load(orig)
+              def freeze(data):
+                  return data.replace(b'</svg>',b'<style>#word-orb *{animation-play-state:paused!important}</style></svg>')
+              load(freeze(orig))
               base=image(theme('dark','dark'))
-              load(new)
+              load(freeze(new))
               dark=image(theme('light','dark'))
               print('Dark difference',ImageChops.difference(base,dark).getbbox())
               assert not ImageChops.difference(base,dark).getbbox()
               assert image(theme('dark','light')).getpixel((10,300))[0]>220
+              load(new)
               for scheme in ['light','dark']:
                   first=theme(scheme,scheme,'no-preference')
                   p.wait_for_timeout(1200)
