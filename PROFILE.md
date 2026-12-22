@@ -1,4 +1,4 @@
-[![Open source: submitted and accepted contributions, projects, and focus areas.](./assets/upstream-contributions.svg?v=pr129-accepted56-projects5-b3)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
+[![Open source: submitted and accepted contributions, projects, and focus areas.](./assets/upstream-contributions.svg?v=pr129-accepted56-projects5-b3-202612221123)](https://github.com/search?q=author%3Ateavamc+is%3Apr+is%3Apublic+-user%3Ateavamc&type=pullrequests)
 
 **Currently**
 
