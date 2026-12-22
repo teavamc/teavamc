@@ -1,0 +1,72 @@
+name: Check updated public profile stats
+on:
+  push:
+    branches: [verify/profile-stats-f18846b]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright pillow
+      - name: Check project layout and animation
+        run: |
+          python -u - <<'PY'
+          import shutil,base64,time,subprocess,io
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from PIL import Image,ImageChops
+          from playwright.sync_api import sync_playwright
+          def image(data):
+              return Image.open(io.BytesIO(data)).convert('RGB')
+          def save(key,png):
+              stream=io.BytesIO()
+              image(png).save(stream,format='JPEG',quality=94,optimize=True,subsampling=0)
+              s=base64.b64encode(stream.getvalue()).decode()
+              print('Size',key,len(s))
+              for i in range(0,len(s),4500):print('SHOT',key,s[i:i+4500])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              page=browser.new_page(viewport={'width':960,'height':850},color_scheme='light',reduced_motion='no-preference')
+              page.set_default_timeout(15000)
+              for f in ['profile','profile-static','upstream-contributions']:
+                  path=Path('assets',f+'.svg')
+                  root=ET.fromstring(path.read_bytes())
+                  ids={el.get("id") for el in root.iter() if el.get('id')}
+                  missing={el.get("href")[1:] for el in root.iter() if el.get('href','').startswith('#')}-ids
+                  assert not missing,missing
+                  page.goto(path.resolve().as_uri())
+                  page.evaluate("document.fonts.ready")
+                  group=page.locator('[aria-label="Projects with accepted contributions"]')
+                  assert group.locator('image').count()==6
+                  for mode in (['light','dark'] if f=='profile' else ['dark']):
+                      page.emulate_media(color_scheme=mode)
+                      page.wait_for_timeout(350)
+                      clip=dict(x=0,y=0,width=900,height=240 if f!="upstream-contributions" else 265)
+                      stamp=page.locator('#updated-at')
+                      assert stamp.text_content()=='Updated 2026-12-22 18:30 UTC+8'
+                      box=stamp.bounding_box()
+                      count=page.locator('[aria-label="submitted PRs"]').bounding_box()
+                      assert box['x']+box['width']<280 and box['y']>count['y']+count['height']+5
+                      before=page.screenshot(clip=clip)
+                      save(f+mode,before)
+                      rows=group.evaluate("""g=>Array.from(g.children,r=>[...r.children].map(e=>{let b=e.getBoundingClientRect();return [b.x,b.right]}))""")
+                      for row in rows:
+                          if len(row)==6: row=row[:1]+[[row[1][0],max(row[1][1],row[2][1])]]+row[3:]
+                          assert len(row)==5 and min(row[i+1][0]-row[i][1] for i in range(4))>4,row
+                      if f!='profile': continue
+                      page.wait_for_timeout(700)
+                      delta=ImageChops.difference(image(before),image(page.screenshot(clip=clip))).getbbox()
+                      print('Motion',delta)
+                      assert delta and delta[0]>600
+                  print('Verified',f)
+              browser.close()
+          PY
