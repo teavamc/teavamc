@@ -1,0 +1,64 @@
+name: Check accepted projects
+on:
+  push:
+    branches: [verify/accepted-projects-d2b43b4]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright pillow
+      - name: Check project layout and animation
+        run: |
+          python -u - <<'PY'
+          import shutil,base64,time,subprocess,io
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from PIL import Image,ImageChops
+          from playwright.sync_api import sync_playwright
+          def image(data):
+              return Image.open(io.BytesIO(data)).convert('RGB')
+          def save(key,png):
+              stream=io.BytesIO()
+              image(png).save(stream,format='JPEG',quality=94,optimize=True,subsampling=0)
+              s=base64.b64encode(stream.getvalue()).decode()
+              print('Size',key,len(s))
+              for i in range(0,len(s),4500):print('SHOT',key,s[i:i+4500])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              page=browser.new_page(viewport={'width':1520,'height':1100},color_scheme='light',reduced_motion='no-preference')
+              page.set_default_timeout(15000)
+              for f in ['profile.svg','profile-static.svg','upstream-contributions.svg']:
+                  path=Path('assets',f)
+                  ET.fromstring(path.read_bytes())
+                  page.goto(path.resolve().as_uri())
+                  page.evaluate("document.fonts.ready")
+                  group=page.locator('[aria-label="Projects with accepted contributions"]')
+                  assert group.locator('image').count()==5
+                  rows=group.evaluate("""g=>Array.from(g.children,r=>[...r.children].map(e=>{let b=e.getBoundingClientRect();return [b.x,b.right,b.top,b.bottom]}))""")
+                  print('Rows',f,rows)
+                  for logo,label,owner in rows:
+                      assert logo[1]<label[0] and label[1]<owner[0] and owner[1]<=580
+                  save(f,page.screenshot(clip=dict(x=0,y=0,width=900,height=245)))
+                  if f=='profile.svg':
+                      page.emulate_media(color_scheme='dark')
+                      page.wait_for_timeout(550)
+                      clip=dict(x=0,y=0,width=900,height=245)
+                      dark=page.screenshot(clip=clip)
+                      save('dark',dark)
+                      page.wait_for_timeout(1350)
+                      delta=ImageChops.difference(image(dark),image(page.screenshot(clip=clip))).getbbox()
+                      print('Motion',delta)
+                      assert delta and delta[0]>600
+                  print('Verified',f)
+              browser.close()
+          PY
