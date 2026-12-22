@@ -1,0 +1,77 @@
+name: Verify published GitHub profile themes
+on:
+  push:
+    branches: [verify/public-projects-c234382]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright pillow
+      - name: Compare both palettes and check GitHub theme inheritance
+        run: |
+          python -u - <<'PY'
+          import shutil,base64,time,subprocess,io
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from PIL import Image,ImageChops
+          from playwright.sync_api import sync_playwright
+          new=Path('assets/profile.svg').read_bytes()
+          projects=ET.fromstring(new).find(".//*[@aria-label='Projects with accepted contributions']")
+          assert len(projects)==5
+          print('Verified',len(projects),'accepted projects')
+          def image(data):
+              return Image.open(io.BytesIO(data)).convert('RGB')
+          def save(key,png):
+              stream=io.BytesIO()
+              image(png).save(stream,format='JPEG',quality=94,optimize=True,subsampling=0)
+              s=base64.b64encode(stream.getvalue()).decode()
+              print('Size',key,len(s))
+              for i in range(0,len(s),4500):print('SHOT',key,s[i:i+4500])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              page=browser.new_page(viewport={'width':1520,'height':1100},color_scheme='light',reduced_motion='no-preference')
+              page.set_default_timeout(15000)
+              for attempt in range(10):
+                  r=page.goto('https://github.com/teavamc',wait_until='domcontentloaded')
+                  im=page.locator('article img[alt^="Teavamc"]').first
+                  im.scroll_into_view_if_needed()
+                  im.evaluate('i=>i.decode()')
+                  src=im.evaluate('i=>i.currentSrc')
+                  print('GitHub live',r.status,src[:190])
+                  if 'pr129-accepted56-theme1-projects5' in src and page.request.get(src).body()==new:
+                      break
+                  time.sleep(8)
+              else:
+                  raise RuntimeError('Published SVG not yet available')
+              page.mouse.move(0,0)
+              for os,mode in [('light','auto'),('dark','auto'),('dark','light'),('light','dark')]:
+                  page.emulate_media(color_scheme=os)
+                  page.evaluate("""mode=>{
+                      const root=document.documentElement;
+                      root.dataset.lightTheme='light';
+                      root.dataset.darkTheme='dark';
+                      root.dataset.colorMode=mode;
+                  }""",mode)
+                  page.wait_for_timeout(650)
+                  shot=image(im.screenshot())
+                  pix=shot.getpixel((10,round(shot.height*.4)))
+                  expected=os if mode=='auto' else mode
+                  print('GitHub scheme test',os,mode,pix,'LIGHT' if pix[0]>180 else 'DARK')
+                  assert (pix[0]>180)==(expected=='light')
+                  if mode=='auto':
+                      page.wait_for_timeout(1350)
+                      delta=ImageChops.difference(shot,image(im.screenshot())).getbbox()
+                      print('Motion',os,delta,shot.size)
+                      assert delta and delta[0]>shot.width*.66 and delta[3]<shot.height*.32
+              browser.close()
+          PY
