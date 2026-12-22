@@ -1,0 +1,45 @@
+name: Check counters in the rendered profile editions
+on:
+  push:
+    branches: [verify/profile-129-75c369d]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright
+      - name: Check the SVG counters and animation locally
+        run: |
+          python - <<'PY'
+          import shutil,base64,time
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              p=b.new_page(viewport={'width':900,'height':800},color_scheme='dark',reduced_motion='no-preference')
+              for f in ['profile.svg','profile-static.svg','upstream-contributions.svg']:
+                  path=Path('assets', f).resolve()
+                  s=path.read_text()
+                  root=ET.fromstring(s)
+                  assert '129 submitted, 56 accepted contributions (41 merged PRs' in s
+                  assert 'Apache Dubbo 14.' in s
+                  p.goto(path.as_uri())
+                  p.evaluate("document.fonts.ready")
+                  counter=p.screenshot(type='jpeg',quality=92,clip={'x':0,'y':0,'width':311,'height':220})
+                  print('CARD'+f,base64.b64encode(counter).decode())
+                  if f=='profile.svg':
+                      def frame():return p.screenshot(clip={'x':610,'y':1,'width':286,'height':202})
+                      a=frame()
+                      time.sleep(1.4)
+                      assert frame()!=a
+              b.close()
+          PY
