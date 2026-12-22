@@ -87,5 +87,23 @@ jobs:
                   colors=im.evaluate('i=>[getComputedStyle(document.documentElement).colorScheme,getComputedStyle(i).colorScheme,getComputedStyle(document.body).backgroundColor]')
                   pix=image(im.screenshot()).getpixel((10,275))
                   print('GitHub scheme test',os,mode,colors,pix,'LIGHT' if pix[0]>180 else 'DARK')
+                  expected=os if mode=='auto' else mode
+                  assert (pix[0]>180)==(expected=='light')
+              page.close()
+              preview=browser.new_page(viewport={'width':1440,'height':1000},color_scheme='light')
+              preview.set_default_timeout(15000)
+              r=preview.goto('https://github.com/teavamc/teavamc/tree/preview/profile-themes-d76a84c',wait_until='domcontentloaded')
+              im=preview.locator('article img[alt^="Teavamc"]').first
+              im.scroll_into_view_if_needed()
+              im.evaluate('i=>i.decode()')
+              src=im.evaluate('i=>i.currentSrc')
+              print('GitHub preview URL',r.status,src[:200])
+              assert preview.request.get(src).body()==new
+              for mode in ['light','dark']:
+                  preview.evaluate('m=>document.documentElement.dataset.colorMode=m',mode)
+                  preview.wait_for_timeout(500)
+                  shot=image(im.screenshot())
+                  print('GitHub preview',mode,shot.getpixel((10,100)))
+                  assert (shot.getpixel((10,100))[0]>180)==(mode=='light')
               browser.close()
           PY
