@@ -95,6 +95,38 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </metadata>
+<style>
+/* The host page passes its color scheme to this embedded image.
+   The original presentation attributes remain the complete dark theme. */
+@media (prefers-color-scheme: light) {
+  #base stop { stop-color: #fcfbf8 }
+  #base stop:first-child { stop-color: #f7f6f1 }
+  #base stop:last-child { stop-color: #f8f7f4 }
+  #cold stop, #violet stop { stop-color: #dfdbd0 }
+  #edge stop { stop-color: #c2bfb8 }
+  #divider stop { stop-color: #726f68 }
+  #rim stop { stop-color: #d2d0c9 }
+  #num stop { stop-color: #151514 }
+  #num stop:nth-child(3) { stop-color: #2d2d2b }
+  #num stop:last-child { stop-color: #52514d }
+  [stroke="#888888"] { stroke: #777570 }
+  [stroke="#3b3b3b"] { stroke: #d8d6d0 }
+  [stroke="#aaa"] { stroke: #535250 }
+  [stroke="#85b9ff"] { stroke: #1e66ad }
+  [fill="white"], [fill="#fff"], [fill="#ffffff"], [fill="#fafafa"] { fill: #161615 }
+  [fill="#ededed"] { fill: #232321 }
+  [fill="#bfbfbf"] { fill: #5c5a55 }
+  [fill="#cecece"], [fill="#d0d0d0"] { fill: #393936 }
+  [fill="#b5b5b5"], [fill="#bcbcbc"] { fill: #605e59 }
+  [fill="#737373"] { fill: #84817a }
+  [fill="#999"] { fill: #686865 }
+  [fill="#bbb"] { fill: #555552 }
+  [fill="#ccc"] { fill: #42423f }
+  [fill="#ddd"] { fill: #323230 }
+  [fill="#eee"] { fill: #242422 }
+  image[x="436.73"][y="139"] { filter: brightness(.22) }
+}
+</style>
 <defs>
 <path id="g11i" d="M312 14Q232 14 173 -16Q114 -46 82 -99Q50 -152 50 -221L50 -460Q50 -545 84.5 -601.5Q119 -658 179.5 -686Q240 -714 318 -714Q435 -714 504.5 -656Q574 -598 574 -496L444 -496Q444 -538 415 -569Q386 -600 318 -600Q251 -600 214.5 -565Q178 -530 178 -468L178 -396L196 -396Q213 -416 248 -434Q283 -452 350 -452Q411 -452 462.5 -426Q514 -400 546 -350.5Q578 -301 578 -231L578 -219Q578 -150 545 -97.5Q512 -45 452 -15.5Q392 14 312 14ZM314 -100Q377 -100 413.5 -133Q450 -166 450 -221L450 -229Q450 -285 413 -317.5Q376 -350 314 -350Q252 -350 215 -317.5Q178 -285 178 -229L178 -221Q178 -166 214.5 -133Q251 -100 314 -100Z"/>
 <path id="g12b" d="M309 14Q228 14 166 -15Q104 -44 69 -98Q34 -152 34 -228L34 -256L164 -256L164 -228Q164 -165 203 -133.5Q242 -102 309 -102Q377 -102 410.5 -129Q444 -156 444 -198Q444 -242 407.5 -261.5Q371 -281 303 -296L280 -301Q208 -317 156.5 -341.5Q105 -366 77.5 -406Q50 -446 50 -510Q50 -606 117.5 -660Q185 -714 297 -714Q372 -714 430.5 -688.5Q489 -663 522.5 -612.5Q556 -562 556 -486L556 -456L426 -456L426 -486Q426 -546 391.5 -572Q357 -598 297 -598Q237 -598 208.5 -575.5Q180 -553 180 -514Q180 -475 210 -454Q240 -433 303 -419L326 -414Q401 -398 456.5 -373Q512 -348 543 -307Q574 -266 574 -202Q574 -138 541.5 -89.5Q509 -41 449.5 -13.5Q390 14 309 14Z"/>
